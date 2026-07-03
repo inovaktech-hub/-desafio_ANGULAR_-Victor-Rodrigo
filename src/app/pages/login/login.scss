@@ -1,0 +1,51 @@
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.login-hero {
+  flex: 1.1;
+  background: linear-gradient(135deg, #eef1f5 0%, #dfe4ea 100%);
+  overflow: hidden;
+
+  .login-hero-img {
+    max-width: 90%;
+    max-height: 70vh;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.25));
+  }
+}
+
+.login-form-panel {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-logo {
+  height: 48px;
+  object-fit: contain;
+}
+
+.input-group-text {
+  border-right: none;
+}
+
+.input-group .form-control {
+  border-left: none;
+}
+
+.input-group .form-control:focus {
+  box-shadow: none;
+  border-color: #ced4da;
+}
+
+.form-check-input:checked {
+  background-color: var(--ford-blue);
+  border-color: var(--ford-blue);
+}

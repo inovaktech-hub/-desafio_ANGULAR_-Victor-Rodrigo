@@ -1,0 +1,70 @@
+<div class="login-page d-flex">
+
+  <!-- Painel esquerdo: imagem do veículo -->
+  <div class="login-hero d-none d-md-flex align-items-center justify-content-center">
+    <img src="http://localhost:3001/img/ranger.png" alt="Ford Ranger" class="login-hero-img">
+  </div>
+
+  <!-- Painel direito: formulário de login -->
+  <div class="login-form-panel d-flex align-items-center justify-content-center">
+    <div class="login-card">
+
+      <div class="text-center mb-4">
+        <img src="http://localhost:3001/img/ford.png" alt="Ford" class="login-logo">
+      </div>
+
+      <h2 class="text-center fw-bold mb-4" style="color: var(--ford-blue);">Boas-vindas</h2>
+
+      <form (ngSubmit)="acessarDashboard()" #loginForm="ngForm" novalidate>
+
+        <div class="form-group mb-3">
+          <div class="input-group">
+            <span class="input-group-text bg-white">👤</span>
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              class="form-control"
+              placeholder="Insira seu usuário"
+              [(ngModel)]="usuario"
+              required
+              #usuarioRef="ngModel">
+          </div>
+        </div>
+
+        <div class="form-group mb-3">
+          <div class="input-group">
+            <span class="input-group-text bg-white">🔒</span>
+            <input
+              type="password"
+              id="senha"
+              name="senha"
+              class="form-control"
+              placeholder="Insira sua senha"
+              [(ngModel)]="senha"
+              required
+              #senhaRef="ngModel">
+          </div>
+        </div>
+
+        <div class="form-check form-switch d-flex justify-content-end align-items-center mb-4">
+          <label class="form-check-label me-2 small text-muted" for="manterConectado">Logar automaticamente</label>
+          <input class="form-check-input" type="checkbox" role="switch" id="manterConectado" name="manterConectado" [(ngModel)]="manterConectado">
+        </div>
+
+        <div *ngIf="erroLogin" class="alert alert-danger py-2 mb-3 text-center small" role="alert">
+          Usuário ou senha inválidos. Tente novamente.
+        </div>
+
+        <button type="submit" class="btn btn-ford w-100 py-2" [disabled]="!loginForm.valid || carregando">
+          <span *ngIf="!carregando">Entrar</span>
+          <span *ngIf="carregando">
+            <span class="spinner-border spinner-border-sm me-2"></span>Entrando...
+          </span>
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,153 @@
+<nav class="navbar ford-navbar px-4 py-3">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <img src="http://localhost:3001/img/ford.png" alt="Ford" class="navbar-logo">
+    <div class="text-white d-flex align-items-center">
+      <a routerLink="/home" class="text-white text-decoration-none me-4">Home</a>
+      <span class="me-4">Olá, <b>{{ nomeUsuario }}</b></span>
+      <button class="btn btn-outline-light btn-sm px-3" (click)="sair()">Sair</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-4 py-4">
+
+  <h3 class="title-ford mb-4">Dashboard FORD</h3>
+
+  <div class="row g-4">
+
+    <!-- Passo 8: cartão com campo de busca por modelo -->
+    <div class="col-12 col-lg-3">
+      <div class="card shadow-sm h-100 p-3">
+        <label for="modeloBusca" class="form-label fw-bold small text-muted mb-2">Veículo</label>
+        <input
+          id="modeloBusca"
+          type="text"
+          class="form-control mb-3"
+          list="modelosDisponiveis"
+          placeholder="Buscar modelo..."
+          [formControl]="modeloControl">
+
+        <datalist id="modelosDisponiveis">
+          <option *ngFor="let v of veiculos" [value]="v.vehicle"></option>
+        </datalist>
+
+        <div class="list-group">
+          <button
+            type="button"
+            *ngFor="let v of veiculos"
+            class="list-group-item list-group-item-action"
+            [class.active]="veiculoSelecionado?.id === v.id"
+            (click)="selecionarVeiculo(v)">
+            {{ v.vehicle }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passo 9: cartões com indicadores do veículo selecionado -->
+    <div class="col-12 col-lg-9">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="card shadow-sm indicator-card">
+            <p class="text-muted mb-1 small">Total de Vendas</p>
+            <h3 class="fw-bold mb-0">
+              {{ (veiculoSelecionado?.volumetotal ?? 0) | number }}
+              <small class="text-muted fs-6">und.</small>
+            </h3>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card shadow-sm indicator-card">
+            <p class="text-muted mb-1 small">Conectados</p>
+            <h3 class="fw-bold mb-0">
+              {{ (veiculoSelecionado?.connected ?? 0) | number }}
+              <small class="text-muted fs-6">und.</small>
+            </h3>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card shadow-sm indicator-card">
+            <p class="text-muted mb-1 small">Update Software</p>
+            <h3 class="fw-bold mb-0">
+              {{ (veiculoSelecionado?.softwareUpdates ?? 0) | number }}
+              <small class="text-muted fs-6">und.</small>
+            </h3>
+          </div>
+        </div>
+
+        <!-- Passo 10: imagem central do veículo selecionado -->
+        <div class="col-12">
+          <div class="card shadow-sm vehicle-image-card d-flex align-items-center justify-content-center">
+            <ng-container *ngIf="veiculoSelecionado; else semVeiculo">
+              <img [src]="veiculoSelecionado.img" [alt]="veiculoSelecionado.vehicle" class="vehicle-image">
+              <span class="vehicle-name-badge">{{ veiculoSelecionado.vehicle }}</span>
+            </ng-container>
+            <ng-template #semVeiculo>
+              <p class="text-muted mb-0">Selecione um veículo para visualizar</p>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passo 11: tabela com campo de busca por código do veículo (VIN) -->
+    <div class="col-12">
+      <div class="card shadow-sm p-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+          <h5 class="fw-bold mb-0 text-ford">Telemetria por código do veículo</h5>
+          <div class="input-group vin-search">
+            <span class="input-group-text bg-white">🔎</span>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Ex.: 2FRHDUYS2Y63NHD22454"
+              [formControl]="vinControl">
+          </div>
+        </div>
+
+        <div *ngIf="buscandoVin" class="text-muted small mb-2">
+          <span class="spinner-border spinner-border-sm me-2"></span>Buscando dados do veículo...
+        </div>
+
+        <div *ngIf="erroVin" class="alert alert-warning py-2 small mb-3">
+          {{ erroVin }}
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Código - Vin</th>
+                <th>Odômetro</th>
+                <th>Nível de Combustível</th>
+                <th>Status</th>
+                <th>Lat.</th>
+                <th>Long.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let linha of historicoTelemetria">
+                <td class="text-monospace">{{ linha.vin }}</td>
+                <td>{{ linha.odometro | number }} Km</td>
+                <td>{{ linha.nivelCombustivel }} %</td>
+                <td>
+                  <span class="badge" [ngClass]="linha.status === 'on' ? 'bg-success' : 'bg-secondary'">
+                    {{ linha.status === 'on' ? 'Ligado' : 'Desligado' }}
+                  </span>
+                </td>
+                <td>{{ linha.lat }}</td>
+                <td>{{ linha.long }}</td>
+              </tr>
+              <tr *ngIf="historicoTelemetria.length === 0">
+                <td colspan="6" class="text-center text-muted py-4">
+                  Nenhum veículo pesquisado ainda. Informe um código VIN acima.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

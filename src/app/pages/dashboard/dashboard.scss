@@ -1,0 +1,59 @@
+.ford-navbar {
+  background-color: var(--ford-blue);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-logo {
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.title-ford {
+  color: var(--ford-blue);
+  font-weight: 700;
+  border-left: 5px solid var(--ford-blue);
+  padding-left: 10px;
+}
+
+.indicator-card {
+  border: none;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.vehicle-image-card {
+  border: none;
+  border-radius: 12px;
+  min-height: 260px;
+  position: relative;
+  background-color: var(--ford-light-bg);
+
+  .vehicle-image {
+    max-height: 220px;
+    max-width: 80%;
+    object-fit: contain;
+  }
+
+  .vehicle-name-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--ford-blue);
+    color: #fff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+}
+
+.list-group-item.active {
+  background-color: var(--ford-blue);
+  border-color: var(--ford-blue);
+}
+
+.vin-search {
+  max-width: 320px;
+}
